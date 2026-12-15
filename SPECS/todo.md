@@ -643,6 +643,25 @@ Numbered, not bulleted. Ordered roughly by when they came up.
 85. [ ] What do I want to reports related to expected hours.
 86. [x] if a browser has been connected to the storage (dropbox) and there is trouble connecting and updating there should be a significant display on the screen to indicate that the connection is not working. user should have ability to clear this for a time period (next 5 hours) or try to reconnect now.
 
+
+87. [ ] **Fail closed when Dropbox account identity is unavailable.** Dropbox's
+    December 2026 notice reinforces that `account_id`, not email, is the stable
+    account identifier. The app already uses it for device-local binding, but currently
+    tolerates a missing ID; in that state the mismatch guard cannot verify the sync
+    destination. Revisit the earlier decision below that an unidentified account should
+    not be treated as different. Preserve local-first use and the explicit
+    **Share with this account too** path, but do not sync when identity cannot be
+    safely verified. Add regression coverage.
+    Tracked in [issue #13](https://github.com/air-ltd/personal-time-tracker/issues/13).
+
+88. [ ] **Verify and enable Dropbox Multi-Workspace OAuth.** Check the
+    `air-time-tracker` app in the Dropbox Developer Console, enable the setting if
+    needed, and test two workspaces/accounts including accounts that share an email.
+    Record the result in `docs/dropbox-app-setup.md`. This is a console/configuration
+    task; it does not imply supporting simultaneous Dropbox connections in the app.
+    Dropbox's deadline is **10 June 2027**.
+    Tracked in [issue #14](https://github.com/air-ltd/personal-time-tracker/issues/14).
+
 # Where the branches are
 
 - `phase-2a` — basic end-to-end: timer, entries, storage, list. Merged as PR #3.
